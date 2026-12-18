@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{物件名英字}} — Property Presentation</title>
+<style>
+  :root {
+    --red: #d12d25;
+    --black: #111111;
+    --gray: #8a8a8a;
+    --line: #d9d9d9;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e9e6; }
+  body {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+    color: var(--black);
+  }
+  .en {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  /* ---- plate (1 slide = 16:9, 1 print page) ---- */
+  .plate {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--white);
+    margin-bottom: 14px;
+  }
+  .plate:last-child { margin-bottom: 0; }
+  .plate .content {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  @page { size: 297mm 167.06mm; margin: 0; }
+  @media print {
+    html, body { background: none; }
+    .plate {
+      width: 297mm;
+      height: 167.06mm;
+      aspect-ratio: auto;
+      margin: 0;
+      page-break-after: always;
+    }
+    .plate:last-child { page-break-after: auto; }
+  }
+
+  /* ---- running footer (consistent across every plate, reserved space — never overlaps content) ---- */
+  .footer-bar {
+    flex: 0 0 7%;
+    background: var(--black);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3%;
+  }
+  .footer-bar .property-name {
+    font-size: clamp(9px, 1.1cqw, 13px);
+    letter-spacing: 0.08em;
+  }
+  .footer-bar .mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .footer-bar .mark img {
+    height: 60%;
+    max-height: 26px;
+    border-radius: 50%;
+    background: var(--white);
+    padding: 3px;
+  }
+  .footer-bar .mark span {
+    font-size: clamp(8px, 1cqw, 11px);
+    letter-spacing: 0.15em;
+  }
+  .footer-bar .page-index {
+    font-size: clamp(9px, 1.1cqw, 13px);
+    letter-spacing: 0.1em;
+    color: #bbbbbb;
+  }
+
+  .eyebrow {
+    font-size: clamp(10px, 1.1cqw, 14px);
+    letter-spacing: 0.25em;
+    color: var(--red);
+  }
+
+  img.fill {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ================= 01 COVER ================= */
+  .plate-cover .photo { position: absolute; inset: 0; }
+  .plate-cover .copy {
+    position: absolute;
+    top: 8%;
+    right: 7%;
+    text-align: right;
+    max-width: 50%;
+  }
+  .plate-cover .eyebrow { color: var(--black); }
+  .plate-cover h1 {
+    margin-top: 10px;
+    font-size: clamp(24px, 4.2cqw, 56px);
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  .plate-cover .tagline {
+    margin-top: 14px;
+    font-size: clamp(10px, 1.1cqw, 14px);
+    letter-spacing: 0.18em;
+    color: #333;
+  }
+
+  /* ================= 02 LIVING ================= */
+  .plate-living .content { display: flex; }
+  .plate-living .text-panel {
+    width: 38%;
+    padding: 7% 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .plate-living .rule {
+    width: 36px;
+    height: 3px;
+    background: var(--red);
+    margin: 18px 0;
+  }
+  .plate-living h2 {
+    font-size: clamp(18px, 2.6cqw, 32px);
+    line-height: 1.6;
+    font-weight: 600;
+  }
+  .plate-living p {
+    margin-top: 16px;
+    font-size: clamp(10px, 1.15cqw, 14px);
+    line-height: 2;
+    color: #333;
+  }
+  .plate-living .photo-wrap { width: 62%; position: relative; }
+
+  /* ================= 03 DETAILS ================= */
+  .plate-details .content { display: flex; }
+  .plate-details .intro {
+    position: absolute;
+    top: 7%;
+    left: 4%;
+    z-index: 5;
+  }
+  .plate-details .intro .eyebrow { color: var(--white); }
+  .plate-details .col-a { width: 52%; display: flex; flex-direction: column; }
+  .plate-details .col-b { width: 48%; display: flex; flex-direction: column; }
+  .plate-details .col-b figure:first-child { height: 55%; }
+  .plate-details .col-b figure:last-child { height: 45%; }
+  .plate-details figure { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+  .plate-details figure img { flex: 1 1 auto; min-height: 0; }
+  .plate-details figcaption {
+    flex: 0 0 auto;
+    padding: 2.5% 5%;
+    background: var(--black);
+    color: var(--white);
+  }
+  .plate-details figcaption .en {
+    display: block;
+    font-size: clamp(9px, 1cqw, 12px);
+    letter-spacing: 0.2em;
+  }
+  .plate-details figcaption .ja {
+    display: block;
+    margin-top: 4px;
+    font-size: clamp(9px, 1cqw, 12px);
+  }
+
+  /* ================= 04 FLOOR PLAN ================= */
+  .plate-plan .content { display: flex; }
+  .plate-plan .diagram-panel {
+    width: 48%;
+    padding: 6% 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--line);
+  }
+  .plate-plan .diagram-panel svg { width: 100%; height: auto; }
+  .plate-plan .diagram-panel svg rect { fill: none; stroke: var(--black); stroke-width: 1.5; }
+  .plate-plan .diagram-panel svg line { stroke: var(--red); stroke-width: 1.5; }
+  .plate-plan .diagram-panel svg text {
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: 10px;
+    fill: #333;
+  }
+  .plate-plan .stat-panel {
+    width: 52%;
+    padding: 6% 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .plate-plan .hero-stat .en {
+    font-size: clamp(36px, 6.5cqw, 92px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .plate-plan .hero-stat .unit {
+    font-size: clamp(14px, 1.8cqw, 22px);
+    margin-left: 6px;
+  }
+  .plate-plan .hero-label {
+    margin-top: 6px;
+    font-size: clamp(9px, 1cqw, 12px);
+    letter-spacing: 0.15em;
+    color: var(--gray);
+  }
+  .plate-plan .stat-row {
+    display: flex;
+    gap: 6%;
+    margin-top: 5%;
+    border-top: 1px solid var(--line);
+    padding-top: 5%;
+  }
+  .plate-plan .stat-row div { flex: 1; }
+  .plate-plan .stat-row .en {
+    font-size: clamp(18px, 2.6cqw, 32px);
+    font-weight: 700;
+  }
+  .plate-plan .stat-row .stat-label {
+    margin-top: 4px;
+    font-size: clamp(8px, 0.95cqw, 11px);
+    letter-spacing: 0.1em;
+    color: var(--gray);
+  }
+
+  /* ================= 05 INFORMATION ================= */
+  .plate-info .content { display: flex; }
+  .plate-info .info-panel {
+    width: 62%;
+    padding: 6% 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .plate-info table { border-collapse: collapse; width: 100%; }
+  .plate-info td {
+    padding: 2.2% 0;
+    border-top: 1px solid var(--line);
+    font-size: clamp(10px, 1.1cqw, 14px);
+    vertical-align: top;
+  }
+  .plate-info tr:last-child td { border-bottom: 1px solid var(--line); }
+  .plate-info td.k {
+    width: 28%;
+    letter-spacing: 0.15em;
+    color: var(--gray);
+    font-size: clamp(8px, 0.95cqw, 11px);
+  }
+  .plate-info .contact-panel {
+    width: 38%;
+    position: relative;
+    background: var(--black);
+    color: var(--white);
+    padding: 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .plate-info .contact-top, .plate-info .contact-bottom { position: relative; z-index: 2; }
+  .plate-info .agency {
+    font-size: clamp(14px, 1.8cqw, 20px);
+    letter-spacing: 0.1em;
+  }
+  .plate-info .tel {
+    margin-top: 10px;
+    font-size: clamp(16px, 2.2cqw, 26px);
+    font-weight: 700;
+  }
+  .plate-info .contact-bottom img {
+    height: clamp(28px, 3.2cqw, 40px);
+    border-radius: 50%;
+    background: var(--white);
+    padding: 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 01 COVER ============ -->
+<section class="plate plate-cover">
+  <div class="content">
+    <div class="photo"><img class="fill" src="assets/photos/cover.jpg" alt="外観"></div>
+    <div class="copy">
+      <span class="eyebrow en">FEELNECT PROPERTY — {{物件番号}}</span>
+      <h1>{{物件名}}</h1>
+      <p class="tagline en">{{キャッチコピー英語}}</p>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span class="property-name en">{{物件名英字}}</span>
+    <span class="mark"><img src="assets/logo.png" alt="FEELNECT"><span class="en">FEELNECT GROUP</span></span>
+    <span class="page-index en">01 — 05</span>
+  </div>
+</section>
+
+<!-- ============ 02 LIVING ============ -->
+<section class="plate plate-living">
+  <div class="content">
+    <div class="text-panel">
+      <span class="eyebrow en">02 LIVING</span>
+      <h2>{{リビングコピー}}</h2>
+      <div class="rule"></div>
+      <p>{{リビング本文}}</p>
+    </div>
+    <div class="photo-wrap"><img class="fill" src="assets/photos/living.jpg" alt="リビング"></div>
+  </div>
+  <div class="footer-bar">
+    <span class="property-name en">{{物件名英字}}</span>
+    <span class="mark"><img src="assets/logo.png" alt="FEELNECT"><span class="en">FEELNECT GROUP</span></span>
+    <span class="page-index en">02 — 05</span>
+  </div>
+</section>
+
+<!-- ============ 03 DETAILS ============ -->
+<section class="plate plate-details">
+  <div class="content">
+    <div class="intro">
+      <span class="eyebrow en">03 DETAILS</span>
+    </div>
+    <div class="col-a">
+      <figure>
+        <img class="fill" src="assets/photos/detail-1.jpg" alt="ディテール1">
+        <figcaption>
+          <span class="en">{{ディテール1英語}}</span>
+          <span class="ja">{{ディテール1説明}}</span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="col-b">
+      <figure>
+        <img class="fill" src="assets/photos/detail-2.jpg" alt="ディテール2">
+        <figcaption>
+          <span class="en">{{ディテール2英語}}</span>
+          <span class="ja">{{ディテール2説明}}</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img class="fill" src="assets/photos/detail-3.jpg" alt="ディテール3">
+        <figcaption>
+          <span class="en">{{ディテール3英語}}</span>
+          <span class="ja">{{ディテール3説明}}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span class="property-name en">{{物件名英字}}</span>
+    <span class="mark"><img src="assets/logo.png" alt="FEELNECT"><span class="en">FEELNECT GROUP</span></span>
+    <span class="page-index en">03 — 05</span>
+  </div>
+</section>
+
+<!-- ============ 04 FLOOR PLAN ============ -->
+<section class="plate plate-plan">
+  <div class="content">
+    <div class="diagram-panel">
+      <span class="eyebrow en">04 FLOOR PLAN</span>
+      <svg viewBox="0 0 220 160">
+        <rect x="10" y="10" width="200" height="140" />
+        <line x1="110" y1="10" x2="110" y2="90" />
+        <line x1="10" y1="90" x2="150" y2="90" />
+        <line x1="150" y1="90" x2="150" y2="150" />
+        <text x="40" y="55">{{部屋名1}}</text>
+        <text x="130" y="55">{{部屋名2}}</text>
+        <text x="40" y="125">{{部屋名3}}</text>
+        <text x="165" y="125">{{部屋名4}}</text>
+      </svg>
+    </div>
+    <div class="stat-panel">
+      <div class="hero-stat">
+        <span class="en">{{間取りタイプ}}</span>
+      </div>
+      <div class="hero-label">間取りタイプ / LAYOUT TYPE</div>
+      <div class="stat-row">
+        <div>
+          <div class="en">{{専有面積}}<span class="unit">㎡</span></div>
+          <div class="stat-label">専有面積 / AREA</div>
+        </div>
+        <div>
+          <div class="en">{{バルコニー面積}}<span class="unit">㎡</span></div>
+          <div class="stat-label">バルコニー / BALCONY</div>
+        </div>
+        <div>
+          <div class="en">{{構造}}</div>
+          <div class="stat-label">構造 / STRUCTURE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span class="property-name en">{{物件名英字}}</span>
+    <span class="mark"><img src="assets/logo.png" alt="FEELNECT"><span class="en">FEELNECT GROUP</span></span>
+    <span class="page-index en">04 — 05</span>
+  </div>
+</section>
+
+<!-- ============ 05 INFORMATION ============ -->
+<section class="plate plate-info">
+  <div class="content">
+    <div class="info-panel">
+      <span class="eyebrow en">05 INFORMATION</span>
+      <table>
+        <tr><td class="k en">PRICE</td><td>{{価格}}</td></tr>
+        <tr><td class="k en">ADDRESS</td><td>{{所在地}}</td></tr>
+        <tr><td class="k en">ACCESS</td><td>{{交通}}</td></tr>
+        <tr><td class="k en">OUTLINE</td><td>{{物件概要}}</td></tr>
+      </table>
+    </div>
+    <div class="contact-panel">
+      <div class="contact-top">
+        <span class="eyebrow en" style="color:var(--red);">CONTACT</span>
+        <div class="agency">{{仲介会社名}}</div>
+        <div class="tel en">{{電話番号}}</div>
+      </div>
+      <div class="contact-bottom">
+        <img src="assets/logo.png" alt="FEELNECT">
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span class="property-name en">{{物件名英字}}</span>
+    <span class="mark"><img src="assets/logo.png" alt="FEELNECT"><span class="en">FEELNECT GROUP</span></span>
+    <span class="page-index en">05 — 05</span>
+  </div>
+</section>
+
+</body>
+</html>

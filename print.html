@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>物件紹介(印刷用)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    color: #1a1a1a;
+    background: #ffffff;
+  }
+  @page { size: A4; margin: 0; }
+  section.slide {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto 10px auto;
+    background: #ffffff;
+    padding: 18mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    page-break-after: always;
+    border-bottom: 1px solid #e8a9bb;
+  }
+  .logo-slot {
+    position: absolute;
+    top: 14mm;
+    left: 14mm;
+    width: 20mm;
+    height: 20mm;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 3mm;
+    object-fit: contain;
+  }
+  .slide-title .photo-slot, .slide-contact .photo-slot {
+    border-color: #e8a9bb;
+    color: #e8a9bb;
+    background: repeating-linear-gradient(45deg, rgba(232,169,187,0.12), rgba(232,169,187,0.12) 10px, transparent 10px, transparent 20px);
+  }
+  .photo-slot {
+    border: 2px dashed #6e1423;
+    color: #6e1423;
+    background: repeating-linear-gradient(45deg, rgba(110,20,35,0.06), rgba(110,20,35,0.06) 10px, transparent 10px, transparent 20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .photo-slot.hero { width: 100%; height: 55mm; margin-bottom: 10mm; }
+  .photo-slot.wide { width: 100%; max-width: 110mm; height: 50mm; }
+  .photo-slot.square { width: 45mm; height: 45mm; flex-shrink: 0; }
+  .photo-slot.pin { width: 24mm; height: 24mm; border-radius: 50%; flex-shrink: 0; }
+  section.slide:last-child { page-break-after: auto; margin-bottom: 0; }
+  @media print {
+    body { background: none; }
+    section.slide { margin: 0; box-shadow: none; border-bottom: none; }
+  }
+  h1 { font-size: 40px; margin-bottom: 14px; }
+  h2 { font-size: 26px; margin-bottom: 20px; color: #6e1423; }
+  p { font-size: 16px; line-height: 1.7; }
+  .label { display: block; font-size: 12px; letter-spacing: .1em; color: #6e1423; margin-bottom: 8px; }
+  .row { display: flex; gap: 30px; align-items: center; }
+  .col { flex: 1; }
+  ul.points { list-style: none; }
+  ul.points li { font-size: 15px; margin-bottom: 8px; padding-left: 1.2em; position: relative; }
+  ul.points li::before { content: "・"; position: absolute; left: 0; color: #e8a9bb; }
+  .illust { width: 100%; max-width: 320px; }
+  section.slide-title { background: #6e1423; color: #ffffff; align-items: center; text-align: center; }
+  .slide-title .label { color: #e8a9bb; }
+  section.slide-contact { background: #1a1a1a; color: #ffffff; align-items: center; text-align: center; }
+  .slide-contact .label { color: #e8a9bb; }
+  .price { font-size: 36px; margin: 16px 0; color: #e8a9bb; }
+  svg rect { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+  svg .roof { fill: #6e1423; }
+  svg .window { fill: #e8a9bb; stroke: #1a1a1a; }
+  .slide-plan svg rect { fill: none; stroke: #1a1a1a; }
+  .slide-plan svg line { stroke: #6e1423; stroke-width: 2; }
+  .slide-plan svg text { font-size: 11px; fill: #1a1a1a; }
+  .slide-map svg circle { fill: #6e1423; }
+  .slide-map svg path { stroke: #e8a9bb; stroke-width: 3; fill: none; }
+  .slide-map svg text { font-size: 10px; fill: #1a1a1a; }
+</style>
+</head>
+<body>
+
+<section class="slide slide-title">
+  <img class="logo-slot" src="logo.png" alt="FEELNECT">
+  <div class="photo-slot hero">表紙写真(外観)</div>
+  <span class="label">A 物件紹介</span>
+  <h1>グランテラス仮本町</h1>
+  <p>駅近・陽当たり良好のファミリー向け住まい(仮)</p>
+</section>
+
+<section class="slide slide-exterior">
+  <img class="logo-slot" src="logo.png" alt="FEELNECT">
+  <span class="label">EXTERIOR</span>
+  <h2>外観</h2>
+  <div class="row">
+    <div class="col">
+      <div class="photo-slot wide">外観写真</div>
+    </div>
+    <div class="col">
+      <ul class="points">
+        <li>築年数:仮5年</li>
+        <li>構造:鉄筋コンクリート造</li>
+        <li>外壁:タイル張り</li>
+        <li>駐車場:あり(仮2台)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide-plan">
+  <img class="logo-slot" src="logo.png" alt="FEELNECT">
+  <span class="label">FLOOR PLAN</span>
+  <h2>間取り図</h2>
+  <div class="row">
+    <div class="col">
+      <svg class="illust" viewBox="0 0 220 160">
+        <rect x="10" y="10" width="200" height="140" />
+        <line x1="110" y1="10" x2="110" y2="90" />
+        <line x1="10" y1="90" x2="150" y2="90" />
+        <line x1="150" y1="90" x2="150" y2="150" />
+        <text x="40" y="55">LDK</text>
+        <text x="130" y="55">洋室1</text>
+        <text x="40" y="125">洋室2</text>
+        <text x="165" y="125">洋室3</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="photo-slot square">室内写真</div>
+    </div>
+  </div>
+  <ul class="points" style="margin-top:14mm;">
+    <li>間取り:3LDK(仮)</li>
+    <li>専有面積:仮75.0㎡</li>
+    <li>バルコニー:仮12.0㎡</li>
+  </ul>
+</section>
+
+<section class="slide slide-map">
+  <img class="logo-slot" src="logo.png" alt="FEELNECT">
+  <span class="label">AREA MAP</span>
+  <h2>周辺地図</h2>
+  <div class="row">
+    <div class="col">
+      <svg class="illust" viewBox="0 0 220 160">
+        <path d="M10,140 L80,100 L140,110 L210,60" />
+        <circle cx="80" cy="100" r="5" />
+        <text x="90" y="98">仮駅</text>
+        <circle cx="140" cy="110" r="5" />
+        <text x="150" y="108">仮スーパー</text>
+        <circle cx="210" cy="60" r="5" />
+        <text x="175" y="52">本物件</text>
+      </svg>
+      <div class="photo-slot pin" style="margin-top:8mm;">周辺写真</div>
+    </div>
+    <div class="col">
+      <ul class="points">
+        <li>仮駅まで徒歩8分</li>
+        <li>仮スーパーまで徒歩3分</li>
+        <li>仮小学校まで徒歩6分</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide-contact">
+  <img class="logo-slot" src="logo.png" alt="FEELNECT">
+  <span class="label">PRICE & CONTACT</span>
+  <h2>お問い合わせ</h2>
+  <p class="price">仮 3,980万円</p>
+  <p>お問い合わせ:仮 03-0000-0000(担当:仮山田)</p>
+</section>
+
+</body>
+</html>
